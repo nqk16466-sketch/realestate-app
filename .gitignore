@@ -1,0 +1,14 @@
+# 依存関係・ビルド成果物
+node_modules/
+dist/
+
+# 環境変数・秘密情報
+.env
+.env.*
+
+# ログ・OS/エディタ
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
