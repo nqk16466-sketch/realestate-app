@@ -1,0 +1,326 @@
+/* ===== 全体 ===== */
+:root {
+  --color-primary: #1f6feb;
+  --color-primary-hover: #1858c4;
+  --color-text: #1f2328;
+  --color-muted: #656d76;
+  --color-border: #d0d7de;
+  --color-bg: #f6f8fa;
+  --color-error: #cf222e;
+  --color-info: #1a7f37;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 4rem;
+  color: var(--color-muted);
+}
+
+/* ===== ログイン・会員登録 ===== */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.auth-form h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.auth-form input {
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.auth-form button {
+  padding: 0.7rem;
+  color: #fff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: 6px;
+}
+
+.auth-form button:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.auth-switch {
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.error-message,
+.info-message {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.error-message {
+  color: var(--color-error);
+}
+
+.info-message {
+  color: var(--color-info);
+}
+
+/* ===== 物件一覧 ===== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-email {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.logout-button {
+  padding: 0.4rem 0.9rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.logout-button:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
+.property-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.property-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.property-card.editing {
+  border-color: var(--color-primary);
+}
+
+.property-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.property-name {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.property-layout {
+  flex-shrink: 0;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--color-primary);
+  background: #ddf4ff;
+  border-radius: 999px;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.page-error {
+  padding: 0.75rem 1rem;
+  background: #ffebe9;
+  border-radius: 6px;
+}
+
+/* ===== 物件の登録・編集フォーム ===== */
+.new-property {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.new-property h2 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.property-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+/* 編集フォーム（カード内）は縦1列に並べる */
+.property-card .property-form {
+  grid-template-columns: 1fr;
+}
+
+.property-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.property-form input {
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.property-form .error-message {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ===== ボタン ===== */
+.primary-button,
+.secondary-button,
+.danger-button {
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+}
+
+.primary-button {
+  color: #fff;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.secondary-button {
+  background: #fff;
+  border: 1px solid var(--color-border);
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
+.danger-button {
+  color: var(--color-error);
+  background: #fff;
+  border: 1px solid var(--color-border);
+}
+
+.danger-button:hover:not(:disabled) {
+  color: #fff;
+  background: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.property-rent {
+  margin: 0 0 0.25rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.property-rent-unit {
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: var(--color-muted);
+}
+
+.property-area {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
